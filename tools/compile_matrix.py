@@ -29,7 +29,7 @@ boards = [
     ('s3-goouuu', 9, 'esp32s3:PSRAM=opi,FlashSize=8M,PartitionScheme=huge_app'),
     ('lilygo-camera', 10, 'esp32:PSRAM=enabled,PartitionScheme=huge_app'),
 ]
-for name, profile, fqbn in boards:
+for name, board_profile, fqbn in boards:
     path = build_root / ('matrix-' + name)
     path.mkdir(parents=True, exist_ok=True)
     # Select the board in the sketch, so identical core builds can share Arduino's cache.
@@ -37,7 +37,7 @@ for name, profile, fqbn in boards:
     shutil.copytree(library / 'examples/Doorbell', sketch, dirs_exist_ok=True)
     settings = sketch / 'Settings.h'
     settings.write_text(re.sub(r'#define DOORBELL_BOARD BOARD_\w+',
-                              f'#define DOORBELL_BOARD {profile}', settings.read_text()))
+                              f'#define DOORBELL_BOARD {board_profile}', settings.read_text()))
     args = [str(cli), 'compile', '--fqbn', 'esp32:esp32:' + fqbn, '--library', str(library),
             '--build-path', str(path), str(sketch)]
     print('Compiling', name, flush=True)
